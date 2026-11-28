@@ -7,7 +7,7 @@
     <name translatable="no">Icons8</name>
   </developer>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>LicenseRef-proprietary</project_license>
+  <project_license>LicenseRef-proprietary=https://lunacy.docs.icons8.com/lunacy%20license/</project_license>
   <description>
     <p>
       Lunacy is the ultimate graphic design editor for UX/UI, and Web. It combines the best features of all the designer apps to help you optimize your workflow and minimize distractions. Take advantage of the built-in graphics library, use powerful AI tools, and collaborate on projects with your team on several platforms simultaneously!
@@ -74,6 +74,11 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="15.0.0.21342" date="2026-11-28">
+      <description>
+        <p>Beta release of Lunacy 15.0.0.21342.</p>
+      </description>
+    </release>
     <release version="15.0.0.20600" date="2026-08-27">
       <description>
         <p>Beta release of Lunacy 15.0.0.20600 with new features and improvements.</p>
