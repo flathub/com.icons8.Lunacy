@@ -44,9 +44,9 @@ modules:
       # Source for x86_64 architecture
       - type: extra-data
         filename: Lunacy.deb
-        url: https://lcdn.icons8.com/setup/Lunacy_14.1.deb
-        sha256: ae23a5bdddd9c5d0b0e697b9bf44748ea54ca4e14e8957eac66821f18aa73ddd
-        size: 61644850
+        url: https://lcdn.icons8.com/setup/Lunacy_15.0.deb
+        sha256: cbfd7c376eeacd1515d940d42509972338065ee084e94842210ad0d1ea6859f2
+        size: 101156390
         only-arches:
           - x86_64
         x-checker-data:
@@ -58,9 +58,9 @@ modules:
       # Source for aarch64 architecture
       - type: extra-data
         filename: Lunacy.deb
-        url: https://lcdn.icons8.com/setup/lunacy_14.1_arm64.deb
-        sha256: 7793bf1bcffd2a1e574732cbf130fc9f38d4008bdf8a1d28e029a90bd98db87d
-        size: 55864516
+        url: https://lcdn.icons8.com/setup/lunacy_15.0_arm64.deb
+        sha256: bdd0ae1fdf340e9844485b04d353de638c8fed8a443a8e6e2912c165f4baa5d0
+        size: 98390676
         only-arches:
           - aarch64
         x-checker-data:

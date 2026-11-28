@@ -9,22 +9,14 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>LicenseRef-proprietary=https://lunacy.docs.icons8.com/lunacy%20license/</project_license>
   <description>
-    <p>
-      Lunacy is the ultimate graphic design editor for UX/UI, and Web. It combines the best features of all the designer apps to help you optimize your workflow and minimize distractions. Take advantage of the built-in graphics library, use powerful AI tools, and collaborate on projects with your team on several platforms simultaneously!
-    </p>
-    <p>Let’s take a look at what’s inside:</p>
+    <p>Lunacy is a vector graphics editor for designing interfaces, illustrations, and interactive prototypes.</p>
+    <p>Build reusable components, adapt designs with Auto Layout, and manage design tokens with variables, collections, and themes.</p>
     <ul>
-      <li>Real-time collaboration with comments, stickers, and audio messages</li>
-      <li>1 500 000 icons, photos, and illustrations</li>
-      <li>AI routine killers: BG remover, image upscaler, text and avatar generators</li>
-      <li>Figma &amp; Sketch support</li>
-      <li>Cloud storage</li>
-      <li>Private offline mode</li>
-      <li>Low system requirements</li>
-      <li>26 supported languages</li>
+      <li>Import Figma and Sketch documents, and import and export SVG files.</li>
+      <li>Work offline on local files or collaborate in real time on cloud documents.</li>
+      <li>Browse built-in icons, illustrations, and photos. Search the icon catalog offline and use PNG and free SVG assets.</li>
+      <li>Remove backgrounds, upscale images, and connect AI Chat to an OpenAI-compatible provider.</li>
     </ul>
-    <p>And much more!</p>
-    <p>Don’t forget to join our growing designer community!</p>
   </description>
   <url type="homepage">https://icons8.com/lunacy</url>
   <url type="bugtracker">https://community.icons8.com/c/lunacy/7</url>
@@ -74,6 +66,18 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="15.0" date="2026-11-28">
+      <url type="details">https://lunacy.docs.icons8.com/release-notes/#version-15</url>
+      <description>
+        <p>Highlights in Lunacy 15.0</p>
+        <ul>
+          <li>Customize components with properties, organize variables into collections and themes, and use number, Boolean and text variables in your designs.</li>
+          <li>Fine-tune variable fonts, bind text to variables, and work with Auto Layout 10–100× faster on large pages.</li>
+          <li>Use AI Chat with your own OpenAI-compatible provider and MCP tools to edit designs and reuse library assets.</li>
+          <li>Get offline icons, better .fig imports, improvements to components, prototypes, SVG import and export, the clipboard and local saving, plus 140+ bug fixes.</li>
+        </ul>
+      </description>
+    </release>
     <release version="14.1" date="2026-05-22">
 
         <description>
