@@ -6,6 +6,7 @@ Icon=com.icons8.Lunacy
 Type=Application
 Terminal=false
 Categories=Graphics;2DGraphics;VectorGraphics;
+Keywords=graphic design;vector graphics;UI design;UX design;prototyping;wireframing;design systems;illustration;mockups;SVG;
 MimeType=x-scheme-handler/i8-lunacy;application/x-lunacy-free;application/x-sketch;
 StartupWMClass=Lunacy
 X-Desktop-File-Install-Version=0.26
