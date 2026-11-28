@@ -267,6 +267,7 @@ jobs:
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          author: 'Sergey Mikolaitis <4997065+mklts@users.noreply.github.com>'
           branch: beta-update-${{ github.run_number }}
           base: beta
           commit-message: |
@@ -298,7 +299,7 @@ jobs:
           labels: |
             automated
             beta-update
-          assignees: ${{ github.actor }}
+          assignees: mklts
           delete-branch: true
           add-paths: |
             com.icons8.Lunacy.yml

@@ -278,6 +278,7 @@ jobs:
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          author: 'Sergey Mikolaitis <4997065+mklts@users.noreply.github.com>'
           commit-message: "Update Lunacy to version ${{ steps.update.outputs.version }}"
           title: "Update Lunacy to version ${{ steps.update.outputs.version }}"
           body: |
@@ -303,7 +304,7 @@ jobs:
           labels: |
             automated
             stable-update
-          assignees: ${{ github.actor }}
+          assignees: mklts
           branch: update-lunacy-${{ steps.update.outputs.version }}
           delete-branch: true
         id: create-pr
