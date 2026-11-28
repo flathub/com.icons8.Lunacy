@@ -27,6 +27,7 @@
     <p>Don’t forget to join our growing designer community!</p>
   </description>
   <url type="homepage">https://icons8.com/lunacy</url>
+  <url type="help">https://lunacy.docs.icons8.com/</url>
   <url type="bugtracker">https://community.icons8.com/c/lunacy/7</url>
   <url type="contact">https://lunacy.docs.icons8.com/contact/</url>
   <launchable type="desktop-id">com.icons8.Lunacy.desktop</launchable>
