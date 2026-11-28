@@ -7,4 +7,35 @@ if [ ! -d "$SETTINGS_DIR" ]; then
     mkdir -p "$SETTINGS_DIR"
 fi
 
+decode_file_uri() {
+    uri_path=${1#file://}
+    uri_path=${uri_path#localhost}
+    while [ "$uri_path" != "${uri_path#*%}" ]; do
+        printf '%s' "${uri_path%%\%*}"
+        uri_path=${uri_path#*%}
+        case "$uri_path" in
+            [0-9a-fA-F][0-9a-fA-F]*)
+                remainder=${uri_path#??}
+                octet=${uri_path%"$remainder"}
+                [ "$octet" != 00 ] || return 1
+                printf '%b' "\\0$(printf '%03o' "$((0x$octet))")"
+                uri_path=$remainder
+                ;;
+            *) return 1 ;;
+        esac
+    done
+    # Keep trailing newlines from being stripped by command substitution.
+    printf '%s.' "$uri_path"
+}
+
+case "${1-}" in
+    file:///*|file://localhost/*)
+        if file_path=$(decode_file_uri "$1"); then
+            shift
+            set -- "${file_path%.}" "$@"
+        fi
+        ;;
+esac
+
+
 exec /app/Lunacy "$@"
