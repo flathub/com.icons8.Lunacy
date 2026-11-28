@@ -40,6 +40,7 @@ modules:
       - cp -r opt/icons8/lunacy/* ${FLATPAK_DEST}/
       - rm -rf control.tar.zst data.tar.zst debian-binary Lunacy.deb opt
       - install -D com.icons8.Lunacy.desktop ${FLATPAK_DEST}/share/applications/com.icons8.Lunacy.desktop
+      - install -Dm644 -t ${FLATPAK_DEST}/share/mime/packages com.icons8.Lunacy-mime.xml
       - install -D com.icons8.Lunacy.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/com.icons8.Lunacy.svg
       - install -D com.icons8.Lunacy.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/com.icons8.Lunacy.png
       - install -Dm644 com.icons8.Lunacy.metainfo.xml ${FLATPAK_DEST}/share/metainfo/com.icons8.Lunacy.metainfo.xml
@@ -69,6 +70,8 @@ modules:
 
       - type: file
         path: com.icons8.Lunacy.desktop
+      - type: file
+        path: com.icons8.Lunacy-mime.xml
 
       # Icon is from https://icons8.com/vue-static/landings/lunacy-new/lunacy.svg
       - type: file
