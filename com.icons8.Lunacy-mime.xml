@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-lunacy-free">
+    <comment>Lunacy document</comment>
+    <alias type="zip/free"/>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.free"/>
+  </mime-type>
+  <mime-type type="application/x-sketch">
+    <comment>Sketch document</comment>
+    <alias type="zip/sketch"/>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.sketch"/>
+  </mime-type>
+</mime-info>
