@@ -48,16 +48,16 @@ modules:
     sources:
       # Source for x86_64 architecture (BETA) - downloaded at build time
       - type: file
-        url: https://lcdn.icons8.com/setup/beta/Lunacy.deb
-        sha256: d755d52bda04f88cb39e39308a226414e21d16b45b799279248d4a725f68ca6a
+        url: https://lcdn.icons8.com/setup/beta/Lunacy.deb?versionId=4_z4b3c8bbb2f3ff0c67f510110_f116b279e2d84ed4b_d20261208_m074351_c000_v0001407_t0051_u01796715831632
+        sha256: 7c6f40577cd8d8d3a747d64ce3b688d0dadd770dc5e05bd6b2cd689cc29e2c94
         dest-filename: Lunacy.deb
         only-arches:
           - x86_64
 
       # Source for aarch64 architecture (BETA) - downloaded at build time  
       - type: file
-        url: https://lcdn.icons8.com/setup/beta/Lunacy.ARM.deb
-        sha256: cfe51da8c0256bc8df3503bc6689a4f662feef7196b165e1e64866b85c252937
+        url: https://lcdn.icons8.com/setup/beta/Lunacy.ARM.deb?versionId=4_z4b3c8bbb2f3ff0c67f510110_f1082d0102cff61b1_d20261208_m074403_c000_v0001402_t0035_u01796715843152
+        sha256: c96897ae85437c0882656d6bb825f8965606c2239b85b656c9fa8457a8f67883
         dest-filename: Lunacy.deb
         only-arches:
           - aarch64
