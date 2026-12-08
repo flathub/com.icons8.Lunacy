@@ -75,12 +75,9 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="16.0.0.21403" date="2026-12-08">
+    <release version="16.0.0.21406" date="2026-12-08">
       <description>
-        <p>Beta release of Lunacy 16.0.0.21403 with new features and improvements.</p>
-        <p>Latest beta version with cutting-edge features.</p>
-        <p>Performance improvements and bug fixes.</p>
-        <p>Bundled at build time - no download during installation.</p>
+        <p>Beta release of Lunacy 16.0.0.21406.</p>
       </description>
     </release>
     <release version="15.0.0.21342" date="2026-11-28">
