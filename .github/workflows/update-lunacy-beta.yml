@@ -36,7 +36,9 @@ jobs:
           import hashlib
           import os
           import subprocess
+          import tempfile
           from datetime import datetime
+          from urllib.parse import urlencode
           
           # Beta URLs
           BETA_X64_URL = "https://lcdn.icons8.com/setup/beta/Lunacy.deb"
@@ -56,77 +58,50 @@ jobs:
 
               return max(versions, key=version_key)
           
-          def get_deb_version(deb_url):
-              """Download deb file and extract version using dpkg-deb"""
-              try:
-                  print(f"Downloading {deb_url} to check version...")
-                  response = requests.get(deb_url, stream=True)
-                  if response.status_code != 200:
-                      print(f"Failed to download {deb_url}: {response.status_code}")
-                      return None
-                  
-                  # Save to temporary file
-                  with open('/tmp/beta_lunacy.deb', 'wb') as f:
-                      f.write(response.content)
-                  
-                  # Get version using dpkg-deb
-                  result = subprocess.run(['dpkg-deb', '-f', '/tmp/beta_lunacy.deb', 'Version'], 
-                                          capture_output=True, text=True)
-                  if result.returncode == 0:
-                      version = result.stdout.strip()
-                      print(f"Found version: {version}")
-                      return version
-                  else:
-                      print(f"Failed to get version: {result.stderr}")
-                      return None
-              except Exception as e:
-                  print(f"Error getting version from {deb_url}: {e}")
-                  return None
-          
-          def get_remote_file_hash(url):
-              """Get SHA256 hash of remote file"""
-              print(f"Checking hash for {url}")
-              response = requests.get(url, stream=True)
-              if response.status_code != 200:
-                  raise Exception(f"Failed to download {url}: {response.status_code}")
-              
-              sha256_hash = hashlib.sha256()
-              for chunk in response.iter_content(chunk_size=8192):
-                  sha256_hash.update(chunk)
-              
-              return sha256_hash.hexdigest()
-          
-          def update_yaml_hashes(yaml_file, x64_hash, arm64_hash=None):
-              """Update only SHA256 hashes in YAML file preserving formatting"""
-              with open(yaml_file, 'r') as f:
-                  content = f.read()
-              
-              # Pattern to find x64 source block
-              x64_pattern = r'(- type: file\s+url: https://lcdn\.icons8\.com/setup/beta/Lunacy\.deb\s+sha256: )([a-f0-9]{64})'
-              
-              # Update x64 hash
-              if re.search(x64_pattern, content, re.MULTILINE):
-                  content = re.sub(x64_pattern, r'\g<1>' + x64_hash, content, flags=re.MULTILINE)
-                  print(f"Updated x64 hash: {x64_hash}")
-              else:
-                  print("ERROR: Could not find x64 source pattern")
-                  return False
-              
-              # Pattern to find ARM64 source block
-              if arm64_hash:
-                  arm64_pattern = r'(- type: file\s+url: https://lcdn\.icons8\.com/setup/beta/Lunacy\.ARM\.deb\s+sha256: )([a-f0-9]{64})'
-                  
-                  if re.search(arm64_pattern, content, re.MULTILINE):
-                      content = re.sub(arm64_pattern, r'\g<1>' + arm64_hash, content, flags=re.MULTILINE)
-                      print(f"Updated ARM64 hash: {arm64_hash}")
-                  else:
-                      print("WARNING: Could not find ARM64 source pattern")
-              
-              # Write back to file
-              with open(yaml_file, 'w') as f:
-                  f.write(content)
-              
-              return True
+          def get_beta_package(url, architecture):
+              latest = requests.head(url, timeout=(10, 60), allow_redirects=True)
+              latest.raise_for_status()
+              version_id = latest.headers.get('x-amz-version-id')
+              if not version_id or version_id == 'null':
+                  raise RuntimeError(f"No object version ID for {url}")
+
+              pinned_url = f"{url}?{urlencode({'versionId': version_id})}"
+              sha256 = hashlib.sha256()
+              with tempfile.NamedTemporaryFile(suffix='.deb') as package:
+                  print(f"Downloading {pinned_url}")
+                  with requests.get(pinned_url, stream=True, timeout=(10, 60)) as response:
+                      response.raise_for_status()
+                      if response.headers.get('x-amz-version-id') != version_id:
+                          raise RuntimeError(f"CDN returned the wrong object version for {pinned_url}")
+
+                      for chunk in response.iter_content(chunk_size=1024 * 1024):
+                          package.write(chunk)
+                          sha256.update(chunk)
+                  package.flush()
+
+                  fields = subprocess.check_output(
+                      ['dpkg-deb', '-f', package.name, 'Version', 'Architecture'],
+                      text=True,
+                  )
+                  metadata = dict(line.split(': ', 1) for line in fields.splitlines())
+                  version = metadata.get('Version')
+                  if not version or metadata.get('Architecture') != architecture:
+                      raise RuntimeError(f"Unexpected package metadata for {pinned_url}: {fields}")
+
+              digest = sha256.hexdigest()
+              print(f"Found {architecture} package {version}, SHA256 {digest}")
+              return version, pinned_url, digest
+
+          def update_yaml_sources(content, url, pinned_url, sha256):
+              pattern = rf'(- type: file\s+url: ){re.escape(url)}(?:\?versionId=[^\s]+)?(\s+sha256: )[a-f0-9]{{64}}'
+              updated_content, count = re.subn(
+                  pattern,
+                  lambda match: f"{match[1]}{pinned_url}{match[2]}{sha256}",
+                  content,
+              )
+              if count != 1:
+                  raise RuntimeError(f"Expected one manifest source for {url}, found {count}")
+              return updated_content
           
           def update_metainfo_xml(xml_file, version):
               """Add new version to beginning of releases in XML file preserving formatting"""
@@ -169,12 +144,7 @@ jobs:
               print(f"Added version {version} to metainfo.xml")
               return True
           
-          # Get current beta version
-          current_version = get_deb_version(BETA_X64_URL)
-          if not current_version:
-              print("Could not get current beta version")
-              exit(1)
-          
+          current_version, x64_url, x64_hash = get_beta_package(BETA_X64_URL, 'amd64')
           print(f"Current beta version: {current_version}")
 
           current_repo_version = get_highest_metainfo_version('com.icons8.Lunacy.metainfo.xml')
@@ -195,67 +165,34 @@ jobs:
                   f.write("skipped_downgrade=true\n")
 
               exit(0)
-           
-          # Load current manifest and extract hashes
-          with open('com.icons8.Lunacy.yml', 'r') as f:
+
+          arm64_version, arm64_url, arm64_hash = get_beta_package(BETA_ARM_URL, 'arm64')
+          if arm64_version != current_version:
+              raise RuntimeError(
+                  f"Beta package versions differ: amd64 {current_version}, arm64 {arm64_version}"
+              )
+
+          manifest_path = 'com.icons8.Lunacy.yml'
+          with open(manifest_path, 'r') as f:
               yaml_content = f.read()
-          
-          # Extract current hashes
-          x64_match = re.search(r'url: https://lcdn\.icons8\.com/setup/beta/Lunacy\.deb\s+sha256: ([a-f0-9]{64})', yaml_content, re.MULTILINE)
-          arm64_match = re.search(r'url: https://lcdn\.icons8\.com/setup/beta/Lunacy\.ARM\.deb\s+sha256: ([a-f0-9]{64})', yaml_content, re.MULTILINE)
-          
-          current_x64_hash = x64_match.group(1) if x64_match else ''
-          current_arm64_hash = arm64_match.group(1) if arm64_match else ''
-          
-          print(f"Current x64 hash: {current_x64_hash}")
-          print(f"Current ARM64 hash: {current_arm64_hash}")
-          
-          # Get remote hashes
-          try:
-              remote_x64_hash = get_remote_file_hash(BETA_X64_URL)
-              print(f"Remote x64 hash: {remote_x64_hash}")
-              
-              remote_arm64_hash = get_remote_file_hash(BETA_ARM_URL)  
-              print(f"Remote ARM64 hash: {remote_arm64_hash}")
-              
-          except Exception as e:
-              print(f"Error getting remote hashes: {e}")
-              exit(1)
-          
-          # Check if updates needed
-          x64_needs_update = current_x64_hash != remote_x64_hash
-          arm64_needs_update = current_arm64_hash != remote_arm64_hash
-          
-          print(f"x64 needs update: {x64_needs_update}")
-          print(f"ARM64 needs update: {arm64_needs_update}")
-          
-          files_updated = False
-          manifest_updated = False
-          
-          # Update YAML if needed
-          if x64_needs_update or arm64_needs_update:
-              print("Updating YAML manifest...")
-              if update_yaml_hashes('com.icons8.Lunacy.yml', remote_x64_hash, remote_arm64_hash):
-                  print("Successfully updated YAML")
-                  files_updated = True
-                  manifest_updated = True
-              else:
-                  print("Failed to update YAML")
-                  exit(1)
-          
-          # Update metainfo
+
+          updated_yaml = update_yaml_sources(yaml_content, BETA_X64_URL, x64_url, x64_hash)
+          updated_yaml = update_yaml_sources(updated_yaml, BETA_ARM_URL, arm64_url, arm64_hash)
+          manifest_updated = updated_yaml != yaml_content
+          if manifest_updated:
+              with open(manifest_path, 'w') as f:
+                  f.write(updated_yaml)
+
           print("Updating metainfo.xml...")
           metainfo_updated = update_metainfo_xml('com.icons8.Lunacy.metainfo.xml', current_version)
-          
-          if metainfo_updated:
-              files_updated = True
+          files_updated = manifest_updated or metainfo_updated
           
           # Set output for next step
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-              f.write(f"updated={files_updated}\n")
+              f.write(f"updated={str(files_updated).lower()}\n")
               f.write(f"version={current_version}\n")
-              f.write(f"manifest_updated={manifest_updated}\n")
-              f.write(f"metainfo_updated={metainfo_updated}\n")
+              f.write(f"manifest_updated={str(manifest_updated).lower()}\n")
+              f.write(f"metainfo_updated={str(metainfo_updated).lower()}\n")
               f.write(f"current_repo_version={current_repo_version}\n")
               f.write("skipped_downgrade=false\n")
           
