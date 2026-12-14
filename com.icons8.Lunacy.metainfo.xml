@@ -67,6 +67,18 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="16.0" date="2026-12-14">
+      <url type="details">https://lunacy.docs.icons8.com/release-notes/#version-16</url>
+      <description>
+        <p>Highlights in Lunacy 16.0</p>
+        <ul>
+          <li>Connect a local .free library to reuse components, styles, and variables offline.</li>
+          <li>Vary blur strength across a layer with Progressive Blur and snap layers to guides with subpixel precision.</li>
+          <li>Connect MCP clients to Lunacy over Streamable HTTP.</li>
+          <li>Choose from 46 new language options and get improved Sketch import and export, better Figma import, and a fix for opening older .free files with color variables.</li>
+        </ul>
+      </description>
+    </release>
     <release version="15.0" date="2026-11-28">
       <url type="details">https://lunacy.docs.icons8.com/release-notes/#version-15</url>
       <description>
